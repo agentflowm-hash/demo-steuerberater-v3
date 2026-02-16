@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steuerberatung Müller & Partner | Frankfurt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --accent: #b8860b;
+            --light: #fef9f3;
+            --white: #ffffff;
+            --text: #1f2937;
+            --gray: #6b7280;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; color: var(--text); line-height: 1.6; }
+        
+        /* Header */
+        header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            padding: 1rem 5%; border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        header nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+        .logo span { color: var(--accent); }
+        header a { color: var(--text); text-decoration: none; margin-left: 2rem; font-weight: 500; }
+        header a:hover { color: var(--accent); }
+        .cta-btn { background: var(--primary); color: white !important; padding: 0.75rem 1.5rem; border-radius: 8px; }
+        .cta-btn:hover { background: var(--accent); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, #2d4a6f 100%);
+            padding: 120px 5% 80px; text-align: center;
+        }
+        .hero-content { max-width: 800px; }
+        .hero h1 { font-size: 3.5rem; color: white; margin-bottom: 1.5rem; line-height: 1.2; }
+        .hero h1 span { color: var(--accent); }
+        .hero p { font-size: 1.25rem; color: rgba(255,255,255,0.9); margin-bottom: 2rem; }
+        .hero-btn { display: inline-block; background: var(--accent); color: white; padding: 1rem 2.5rem; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 1.1rem; transition: transform 0.3s; }
+        .hero-btn:hover { transform: translateY(-3px); }
+        .trust { display: flex; justify-content: center; gap: 2rem; margin-top: 3rem; flex-wrap: wrap; }
+        .trust span { color: rgba(255,255,255,0.8); font-size: 0.9rem; }
+        .trust i { color: var(--accent); margin-right: 0.5rem; }
+
+        /* Leistungen */
+        .services { padding: 100px 5%; background: var(--light); }
+        .services h2 { text-align: center; font-size: 2.5rem; margin-bottom: 1rem; color: var(--primary); }
+        .services > p { text-align: center; color: var(--gray); margin-bottom: 4rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        .service-card { background: white; padding: 2.5rem; border-radius: 16px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.08); transition: transform 0.3s; }
+        .service-card:hover { transform: translateY(-8px); }
+        .service-card i { font-size: 2.5rem; color: var(--accent); margin-bottom: 1.5rem; }
+        .service-card h3 { font-size: 1.25rem; margin-bottom: 1rem; color: var(--primary); }
+        .service-card p { color: var(--gray); font-size: 0.95rem; }
+
+        /* Warum Wir */
+        .why { padding: 100px 5%; background: white; }
+        .why h2 { text-align: center; font-size: 2.5rem; margin-bottom: 4rem; color: var(--primary); }
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; max-width: 1000px; margin: 0 auto; }
+        .why-item { text-align: center; }
+        .why-item .number { font-size: 3rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem; }
+        .why-item h3 { font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--primary); }
+        .why-item p { color: var(--gray); }
+
+        /* CTA */
+        .cta-section { padding: 80px 5%; background: var(--primary); text-align: center; }
+        .cta-section h2 { color: white; font-size: 2.5rem; margin-bottom: 1rem; }
+        .cta-section p { color: rgba(255,255,255,0.8); margin-bottom: 2rem; }
+        .cta-section a { display: inline-block; background: var(--accent); color: white; padding: 1rem 2.5rem; border-radius: 8px; font-weight: 600; text-decoration: none; }
+
+        /* Kontakt */
+        .contact { padding: 100px 5%; background: var(--light); }
+        .contact h2 { text-align: center; font-size: 2.5rem; margin-bottom: 4rem; color: var(--primary); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1000px; margin: 0 auto; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 1rem; font-family: inherit; }
+        .contact-form textarea { min-height: 150px; resize: vertical; }
+        .contact-form button { background: var(--primary); color: white; padding: 1rem 2rem; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; }
+        .contact-info h3 { color: var(--primary); margin-bottom: 1.5rem; }
+        .contact-info p { margin-bottom: 1rem; color: var(--gray); }
+        .contact-info i { color: var(--accent); margin-right: 0.75rem; width: 20px; }
+
+        /* Footer */
+        footer { background: var(--primary); color: white; padding: 2rem 5%; text-align: center; }
+        footer p { opacity: 0.8; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .contact-grid { grid-template-columns: 1fr; }
+            header nav a:not(.cta-btn) { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Müller <span>&</span> Partner</div>
+            <div>
+                <a href="#services">Leistungen</a>
+                <a href="#why">Über uns</a>
+                <a href="#contact">Kontakt</a>
+                <a href="#contact" class="cta-btn">Beratung anfragen</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Ihr Steuerberater in <span>Frankfurt</span></h1>
+            <p>Professionelle Steuerberatung für Unternehmen und Privatpersonen. Persönlich, kompetent, digital.</p>
+            <a href="#contact" class="hero-btn">Kostenlose Erstberatung</a>
+            <div class="trust">
+                <span><i class="fas fa-check-circle"></i> Kostenlos</span>
+                <span><i class="fas fa-check-circle"></i> Unverbindlich</span>
+                <span><i class="fas fa-check-circle"></i> Antwort in 24h</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2>Unsere Leistungen</h2>
+        <p>Von der Buchhaltung bis zur strategischen Steuerberatung – wir sind Ihr Partner für alle Steuerfragen.</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-calculator"></i>
+                <h3>Steuerberatung</h3>
+                <p>Individuelle Beratung für optimale Steuergestaltung und maximale Ersparnisse.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-book"></i>
+                <h3>Buchhaltung</h3>
+                <p>Laufende Finanzbuchhaltung – ordentlich, termingerecht, rechtssicher.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-file-invoice"></i>
+                <h3>Jahresabschluss</h3>
+                <p>Bilanzen und Gewinnermittlungen für alle Rechtsformen.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-users"></i>
+                <h3>Lohnabrechnung</h3>
+                <p>Komplette Lohn- und Gehaltsabrechnung für Ihre Mitarbeiter.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="why" id="why">
+        <h2>Warum Müller & Partner?</h2>
+        <div class="why-grid">
+            <div class="why-item">
+                <div class="number">15+</div>
+                <h3>Jahre Erfahrung</h3>
+                <p>Fundiertes Fachwissen aus über 15 Jahren Praxis</p>
+            </div>
+            <div class="why-item">
+                <div class="number">500+</div>
+                <h3>Zufriedene Mandanten</h3>
+                <p>Vertrauen durch Qualität und Zuverlässigkeit</p>
+            </div>
+            <div class="why-item">
+                <div class="number">100%</div>
+                <h3>Digital & Persönlich</h3>
+                <p>Moderne Prozesse mit persönlicher Betreuung</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Bereit für stressfreie Steuern?</h2>
+        <p>Vereinbaren Sie jetzt Ihr kostenloses Erstgespräch.</p>
+        <a href="#contact">Jetzt Termin vereinbaren</a>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Kontakt aufnehmen</h2>
+        <div class="contact-grid">
+            <form class="contact-form">
+                <input type="text" placeholder="Ihr Name" required>
+                <input type="email" placeholder="Ihre E-Mail" required>
+                <input type="tel" placeholder="Telefon (optional)">
+                <textarea placeholder="Ihre Nachricht"></textarea>
+                <button type="submit">Anfrage senden</button>
+            </form>
+            <div class="contact-info">
+                <h3>Steuerberatung Müller & Partner</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Musterstraße 123, 60311 Frankfurt am Main</p>
+                <p><i class="fas fa-phone"></i> 069 / 123 456 78</p>
+                <p><i class="fas fa-envelope"></i> info@mueller-steuerberatung.de</p>
+                <p><i class="fas fa-clock"></i> Mo-Fr: 9:00 - 18:00 Uhr</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Steuerberatung Müller & Partner | Impressum | Datenschutz</p>
+    </footer>
+</body>
+</html>
